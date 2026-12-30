@@ -717,5 +717,10 @@
   "review": "檢視",
   "openOnGithub": "在 GitHub 上開啟",
   "prActions": "提取要求操作",
-  "showDetails": "顯示詳細資訊"
+  "showDetails": "顯示詳細資訊",
+  "taskAutomationScope": "任務",
+  "autoArchiveWhenAllPrsMerge": "所有 PR 合併後自動封存",
+  "autoArchiveHelp": "當所有關聯的拉取請求和合併請求都已合併，且代理程式閒置、佇列訊息處理完畢後，封存此任務。適用於整個任務，且僅針對之後發生的合併。",
+  "explainAutoArchive": "說明自動封存",
+  "failedToUpdateAutoArchive": "更新自動封存失敗。"
 }

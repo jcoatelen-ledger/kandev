@@ -17,6 +17,11 @@ const hookMocks = vi.hoisted(() => ({
   updateMock: vi.fn(),
   refreshMock: vi.fn(),
   resetPromptMock: vi.fn(),
+  autoArchive: { enabled: false, saving: false, setEnabled: vi.fn() },
+}));
+
+vi.mock("@/hooks/domains/task/use-task-auto-archive-on-prs-merged", () => ({
+  useTaskAutoArchiveOnPRsMerged: () => hookMocks.autoArchive,
 }));
 
 vi.mock("@/hooks/use-responsive-breakpoint", () => ({
@@ -305,5 +310,22 @@ describe("MRAutomationControls — auto-fix prompt editor", () => {
     fireEvent.click(screen.getByLabelText(EDIT_PROMPT_LABEL));
     fireEvent.click(screen.getByText("Use default"));
     expect(hookMocks.resetPromptMock).toHaveBeenCalled();
+  });
+});
+
+describe("MRAutomationControls task auto-archive", () => {
+  beforeEach(() => {
+    hookMocks.options = makeOptions();
+    hookMocks.autoArchive = { enabled: false, saving: false, setEnabled: vi.fn() };
+  });
+  afterEach(cleanup);
+
+  it("toggles the task-wide preference", () => {
+    renderControls();
+
+    fireEvent.click(screen.getByRole("switch", { name: "Auto-archive when all MRs merge" }));
+
+    expect(hookMocks.autoArchive.setEnabled).toHaveBeenCalledWith(true);
+    expect(screen.getByTestId("task-auto-archive-section").textContent).toContain("Task");
   });
 });

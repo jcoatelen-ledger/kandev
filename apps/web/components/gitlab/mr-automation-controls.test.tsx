@@ -41,6 +41,10 @@ vi.mock("@/hooks/domains/gitlab/use-task-mr-automation", () => ({
   }),
 }));
 
+vi.mock("@/hooks/domains/task/use-task-auto-archive-on-prs-merged", () => ({
+  useTaskAutoArchiveOnPRsMerged: () => ({ enabled: false, saving: false, setEnabled: vi.fn() }),
+}));
+
 import { MRAutomationControls } from "./mr-automation-controls";
 
 const MERGED_LABEL = "MR merged";

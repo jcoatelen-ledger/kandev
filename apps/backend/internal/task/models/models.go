@@ -322,6 +322,18 @@ const (
 	// MetaKeyPortForwardingEnabled controls whether a task exposes its
 	// session port-forwarding controls in the task UI.
 	MetaKeyPortForwardingEnabled = "port_forwarding_enabled"
+	// MetaKeyAutoArchiveOnPRsMerged archives the task once every linked pull or
+	// merge request is merged.
+	MetaKeyAutoArchiveOnPRsMerged = "auto_archive_on_prs_merged"
+	// MetaKeyAutoArchiveOnPRsMergedEnabledAt is the server-owned RFC3339Nano
+	// boundary: only merges at or after it qualify.
+	MetaKeyAutoArchiveOnPRsMergedEnabledAt = "auto_archive_on_prs_merged_enabled_at"
+	// MetaKeyAutoArchiveOnPRsMergedPending marks an eligible task that waits
+	// for its sessions to become idle, so the wait survives a restart.
+	MetaKeyAutoArchiveOnPRsMergedPending = "auto_archive_on_prs_merged_pending"
+	// MetaKeyAutoArchiveOnPRsMergedLastTriggeredAt is the latest merge time that
+	// archived the task, so unarchiving does not replay old merges.
+	MetaKeyAutoArchiveOnPRsMergedLastTriggeredAt = "auto_archive_on_prs_merged_last_triggered_at"
 	// MetaKeyAutomationTargetTaskID binds a merged-PR automation run to the
 	// task selected by its event. The archive handler enforces this value.
 	MetaKeyAutomationTargetTaskID = "automation_target_task_id"

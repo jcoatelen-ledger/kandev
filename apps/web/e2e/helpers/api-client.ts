@@ -2568,6 +2568,12 @@ export class ApiClient {
     });
   }
 
+  async setTaskAutoArchiveOnPRsMerged(taskId: string, enabled: boolean): Promise<void> {
+    await this.request("PATCH", `/api/v1/tasks/${taskId}/auto-archive-on-prs-merged`, {
+      enabled,
+    });
+  }
+
   async mockGitHubAssociateTaskPR(data: {
     task_id: string;
     workspace_id?: string;

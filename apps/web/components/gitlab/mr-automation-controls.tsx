@@ -8,6 +8,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@kandev/ui/
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kandev/ui/tooltip";
 import { useToast } from "@/components/toast-provider";
 import { useTaskMRAutomationOptions } from "@/hooks/domains/gitlab/use-task-mr-automation";
+import { useTaskAutoArchiveOnPRsMerged } from "@/hooks/domains/task/use-task-auto-archive-on-prs-merged";
 import { useResponsiveBreakpoint } from "@/hooks/use-responsive-breakpoint";
 import {
   findMRAutomationOptionsForMR,
@@ -24,6 +25,7 @@ import {
   compactRowMinHeight,
   MRAgentPromptRows,
   MRAutomationOptionRows,
+  MRTaskAutomationSection,
 } from "./mr-automation-rows";
 
 /** True when any of the three lifecycle-notification switches is on for this MR. */
@@ -244,6 +246,7 @@ export function MRAutomationControls({ taskId, mr }: { taskId: string; mr: TaskM
   const [open, setOpen] = useState(false);
   const promptEditor = useMRAutoFixPromptEditor(options, update, resetPrompt);
   const patchOption = useMRAutomationPatch(mr, update);
+  const autoArchive = useTaskAutoArchiveOnPRsMerged(taskId, t("gitlab:mrAutoArchiveUpdateFailed"));
   const switches = findMRAutomationOptionsForMR(options?.mr_options, mr);
   const lifecycleEnabled = hasLifecycleSwitchEnabled(switches);
   const minHeight = compactRowMinHeight(isMobile, isFinePointer);
@@ -312,6 +315,7 @@ export function MRAutomationControls({ taskId, mr }: { taskId: string; mr: TaskM
           {error && options ? <MRAutomationErrorRow error={error} /> : null}
         </CollapsibleContent>
       </Collapsible>
+      <MRTaskAutomationSection elementIDSuffix={elementIDSuffix} autoArchive={autoArchive} />
       <MRAutoFixPromptDialog
         open={promptEditor.promptOpen}
         prompt={promptEditor.promptDraft}

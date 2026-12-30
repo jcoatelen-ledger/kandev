@@ -386,5 +386,10 @@
   "presetCreated": "Created",
   "presetReviewRequested": "Review requested",
   "replacementTokenRequiredForHost": "Enter a personal access token for the new GitLab host.",
-  "mrActions": "Merge request actions"
+  "mrActions": "Merge request actions",
+  "mrAutomationTaskScope": "Task",
+  "mrAutoArchiveWhenAllMrsMerge": "Auto-archive when all MRs merge",
+  "mrAutoArchiveHelp": "Archives this task once every linked pull request and merge request has merged, after the agent is idle and queued messages finish. Applies to the whole task and only to future merges.",
+  "mrAutomationExplainAutoArchive": "Explain auto-archive",
+  "mrAutoArchiveUpdateFailed": "Failed to update auto-archive."
 }

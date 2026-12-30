@@ -386,5 +386,10 @@
   "presetCreated": "我创建的",
   "presetReviewRequested": "请求我评审",
   "replacementTokenRequiredForHost": "请输入新 GitLab 主机的个人访问令牌。",
-  "mrActions": "合并请求操作"
+  "mrActions": "合并请求操作",
+  "mrAutomationTaskScope": "任务",
+  "mrAutoArchiveWhenAllMrsMerge": "所有 MR 合并后自动归档",
+  "mrAutoArchiveHelp": "当所有关联的拉取请求和合并请求都已合并，且智能体空闲、排队消息处理完毕后，归档此任务。适用于整个任务，且仅针对之后发生的合并。",
+  "mrAutomationExplainAutoArchive": "说明自动归档",
+  "mrAutoArchiveUpdateFailed": "更新自动归档失败。"
 }

@@ -717,5 +717,10 @@
   "review": "查看",
   "openOnGithub": "在 GitHub 上打开",
   "prActions": "拉取请求操作",
-  "showDetails": "显示详情"
+  "showDetails": "显示详情",
+  "taskAutomationScope": "任务",
+  "autoArchiveWhenAllPrsMerge": "所有 PR 合并后自动归档",
+  "autoArchiveHelp": "当所有关联的拉取请求和合并请求都已合并，且智能体空闲、排队消息处理完毕后，归档此任务。适用于整个任务，且仅针对之后发生的合并。",
+  "explainAutoArchive": "说明自动归档",
+  "failedToUpdateAutoArchive": "更新自动归档失败。"
 }

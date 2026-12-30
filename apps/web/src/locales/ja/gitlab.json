@@ -386,5 +386,10 @@
   "presetCreated": "作成日",
   "presetReviewRequested": "レビュー依頼済み",
   "replacementTokenRequiredForHost": "新しいGitLabホストのパーソナルアクセストークンを入力してください。",
-  "mrActions": "マージリクエストの操作"
+  "mrActions": "マージリクエストの操作",
+  "mrAutomationTaskScope": "タスク",
+  "mrAutoArchiveWhenAllMrsMerge": "すべての MR がマージされたら自動アーカイブ",
+  "mrAutoArchiveHelp": "リンクされたすべての pull request と merge request がマージされると、agent が待機状態になりキュー内のメッセージが処理された後でこのタスクをアーカイブする。タスク全体に適用され、今後のマージのみが対象。",
+  "mrAutomationExplainAutoArchive": "自動アーカイブについて説明",
+  "mrAutoArchiveUpdateFailed": "自動アーカイブの更新に失敗。"
 }

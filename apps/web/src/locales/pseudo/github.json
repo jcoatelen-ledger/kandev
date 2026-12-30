@@ -717,5 +717,10 @@
   "review": "Ŕēvĩēŵ",
   "openOnGithub": "Ōƥēń ōń ĜĩţĤũƀ",
   "prActions": "Ƥũĺĺ ŕēqũēśţ àćţĩōńś",
-  "showDetails": "Śĥōŵ ďēţàĩĺś"
+  "showDetails": "Śĥōŵ ďēţàĩĺś",
+  "taskAutomationScope": "Ţàśķ",
+  "autoArchiveWhenAllPrsMerge": "Àũţō-àŕćĥĩvē ŵĥēń àĺĺ ƤŔś ḿēŕĝē",
+  "autoArchiveHelp": "Àŕćĥĩvēś ţĥĩś ţàśķ ōńćē ēvēŕŷ ĺĩńķēď ƥũĺĺ ŕēqũēśţ àńď ḿēŕĝē ŕēqũēśţ ĥàś ḿēŕĝēď, àƒţēŕ ţĥē àĝēńţ ĩś ĩďĺē àńď qũēũēď ḿēśśàĝēś ƒĩńĩśĥ. Àƥƥĺĩēś ţō ţĥē ŵĥōĺē ţàśķ àńď ōńĺŷ ţō ƒũţũŕē ḿēŕĝēś.",
+  "explainAutoArchive": "Ēxƥĺàĩń àũţō-àŕćĥĩvē",
+  "failedToUpdateAutoArchive": "Ƒàĩĺēď ţō ũƥďàţē àũţō-àŕćĥĩvē."
 }

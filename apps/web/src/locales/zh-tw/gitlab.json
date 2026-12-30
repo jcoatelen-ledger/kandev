@@ -386,5 +386,10 @@
   "presetCreated": "我建立的",
   "presetReviewRequested": "請求我審查",
   "replacementTokenRequiredForHost": "請輸入新 GitLab 主機的個人存取權杖。",
-  "mrActions": "合併要求動作"
+  "mrActions": "合併要求動作",
+  "mrAutomationTaskScope": "任務",
+  "mrAutoArchiveWhenAllMrsMerge": "所有 MR 合併後自動封存",
+  "mrAutoArchiveHelp": "當所有關聯的拉取請求和合併請求都已合併，且代理程式閒置、佇列訊息處理完畢後，封存此任務。適用於整個任務，且僅針對之後發生的合併。",
+  "mrAutomationExplainAutoArchive": "說明自動封存",
+  "mrAutoArchiveUpdateFailed": "更新自動封存失敗。"
 }

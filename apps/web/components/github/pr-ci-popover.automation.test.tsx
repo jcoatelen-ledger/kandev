@@ -338,7 +338,8 @@ describe("PRCIPopover automation status", () => {
     expect(screen.getByTestId("ci-merge-queue-recovery-status").textContent).toContain(
       "Active merge queue attempt",
     );
-    expect(screen.getAllByRole("switch")).toHaveLength(2);
+    // Auto-fix, auto-merge, and the task-wide auto-archive switch.
+    expect(screen.getAllByRole("switch")).toHaveLength(3);
   });
 
   it("shows classified recovery state and generic copy for unknown causes", () => {

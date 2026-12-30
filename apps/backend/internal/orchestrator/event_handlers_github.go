@@ -226,6 +226,7 @@ func (s *Service) handleTaskPRUpdated(ctx context.Context, event *bus.Event) err
 	s.handleWorkflowWaitPRUpdate(ctx, pr)
 	s.startTaskPRCIAutomation(ctx, pr)
 	s.handleTaskPRWorkflowEvent(ctx, githubTaskChange(pr))
+	s.handleTaskPRAutoArchiveEvent(ctx, githubTaskChange(pr))
 	return nil
 }
 
@@ -425,6 +426,18 @@ func (c *ciAutomationCoordinator) Next(key string) (ciAutomationRequest, bool) {
 	}
 	delete(c.works, key)
 	return ciAutomationRequest{}, false
+}
+
+// HasTask reports whether a worker is active for any PR of the task.
+func (c *ciAutomationCoordinator) HasTask(taskID string) bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for key := range c.works {
+		if strings.HasPrefix(key, taskID+"|") {
+			return true
+		}
+	}
+	return false
 }
 
 // Has reports whether a worker is currently active for key. It is intentionally

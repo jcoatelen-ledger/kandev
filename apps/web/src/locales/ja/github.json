@@ -717,5 +717,10 @@
   "review": "確認",
   "openOnGithub": "GitHub で開く",
   "prActions": "プルリクエストの操作",
-  "showDetails": "詳細を表示"
+  "showDetails": "詳細を表示",
+  "taskAutomationScope": "タスク",
+  "autoArchiveWhenAllPrsMerge": "すべての PR がマージされたら自動アーカイブ",
+  "autoArchiveHelp": "リンクされたすべての pull request と merge request がマージされると、agent が待機状態になりキュー内のメッセージが処理された後でこのタスクをアーカイブする。タスク全体に適用され、今後のマージのみが対象。",
+  "explainAutoArchive": "自動アーカイブについて説明",
+  "failedToUpdateAutoArchive": "自動アーカイブの更新に失敗。"
 }

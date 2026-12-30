@@ -397,5 +397,10 @@
   "presetCreated": "Créée",
   "presetReviewRequested": "Revue demandée",
   "replacementTokenRequiredForHost": "Saisissez un jeton d'accès personnel pour le nouvel hôte GitLab.",
-  "mrActions": "Actions de la merge request"
+  "mrActions": "Actions de la merge request",
+  "mrAutomationTaskScope": "Tâche",
+  "mrAutoArchiveWhenAllMrsMerge": "Archiver automatiquement quand toutes les MR sont fusionnées",
+  "mrAutoArchiveHelp": "Archive cette tâche dès que toutes les pull requests et merge requests liées sont fusionnées, une fois l'agent inactif et les messages en file traités. S'applique à toute la tâche et uniquement aux fusions à venir.",
+  "mrAutomationExplainAutoArchive": "Expliquer l'archivage automatique",
+  "mrAutoArchiveUpdateFailed": "Échec de la mise à jour de l'archivage automatique."
 }

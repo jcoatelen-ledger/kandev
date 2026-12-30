@@ -386,5 +386,10 @@
   "presetCreated": "생성함",
   "presetReviewRequested": "리뷰 요청됨",
   "replacementTokenRequiredForHost": "새 GitLab 호스트의 개인 액세스 토큰을 입력하세요.",
-  "mrActions": "머지 리퀘스트 작업"
+  "mrActions": "머지 리퀘스트 작업",
+  "mrAutomationTaskScope": "작업",
+  "mrAutoArchiveWhenAllMrsMerge": "모든 MR이 병합되면 자동 보관",
+  "mrAutoArchiveHelp": "연결된 모든 pull request와 merge request가 병합되면, 에이전트가 유휴 상태가 되고 대기 중인 메시지가 처리된 후 이 작업을 보관합니다. 작업 전체에 적용되며 이후의 병합에만 적용됩니다.",
+  "mrAutomationExplainAutoArchive": "자동 보관 설명",
+  "mrAutoArchiveUpdateFailed": "자동 보관을 업데이트하지 못했습니다."
 }

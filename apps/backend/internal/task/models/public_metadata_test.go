@@ -100,14 +100,16 @@ func TestPublicTaskMetadataNilAndEmpty(t *testing.T) {
 
 func TestListTaskMetadataAllowlistBoundsAndMalformedValues(t *testing.T) {
 	metadata := map[string]interface{}{
-		"review_watch_id":                  "watch-1",
-		"issue_watch_id":                   strings.Repeat("x", 257),
-		"issue_url":                        strings.Repeat("u", 2049),
-		"issue_number":                     float64(42),
-		"config_mode":                      true,
-		MetaKeyPortForwardingEnabled:       true,
-		MetaKeyManagedConversationDetached: true,
-		MetaKeyForkPRRequiresManualStart:   true,
+		"review_watch_id":                      "watch-1",
+		"issue_watch_id":                       strings.Repeat("x", 257),
+		"issue_url":                            strings.Repeat("u", 2049),
+		"issue_number":                         float64(42),
+		"config_mode":                          true,
+		MetaKeyPortForwardingEnabled:           true,
+		MetaKeyManagedConversationDetached:     true,
+		MetaKeyForkPRRequiresManualStart:       true,
+		MetaKeyAutoArchiveOnPRsMerged:          true,
+		MetaKeyAutoArchiveOnPRsMergedEnabledAt: "2026-01-01T00:00:00Z",
 		"workspace": map[string]interface{}{
 			"mode":     "inherit_parent",
 			"orphaned": true,
@@ -149,8 +151,12 @@ func TestListTaskMetadataAllowlistBoundsAndMalformedValues(t *testing.T) {
 	}
 	if projected["config_mode"] != true || projected[MetaKeyPortForwardingEnabled] != true ||
 		projected[MetaKeyManagedConversationDetached] != true ||
-		projected[MetaKeyForkPRRequiresManualStart] != true {
+		projected[MetaKeyForkPRRequiresManualStart] != true ||
+		projected[MetaKeyAutoArchiveOnPRsMerged] != true {
 		t.Fatal("boolean list metadata was not retained")
+	}
+	if _, ok := projected[MetaKeyAutoArchiveOnPRsMergedEnabledAt]; ok {
+		t.Fatal("internal auto-archive boundary was projected")
 	}
 	workspace := projected["workspace"].(map[string]interface{})
 	if workspace["mode"] != "inherit_parent" || workspace["orphaned"] != true {

@@ -386,5 +386,10 @@
   "presetCreated": "Ćŕēàţēď",
   "presetReviewRequested": "Ŕēvĩēŵ ŕēqũēśţēď",
   "replacementTokenRequiredForHost": "Ēńţēŕ à ƥēŕśōńàĺ àććēśś ţōķēń ƒōŕ ţĥē ńēŵ ĜĩţĹàƀ ĥōśţ.",
-  "mrActions": "Ḿēŕĝē ŕēqũēśţ àćţĩōńś"
+  "mrActions": "Ḿēŕĝē ŕēqũēśţ àćţĩōńś",
+  "mrAutomationTaskScope": "Ţàśķ",
+  "mrAutoArchiveWhenAllMrsMerge": "Àũţō-àŕćĥĩvē ŵĥēń àĺĺ ḾŔś ḿēŕĝē",
+  "mrAutoArchiveHelp": "Àŕćĥĩvēś ţĥĩś ţàśķ ōńćē ēvēŕŷ ĺĩńķēď ƥũĺĺ ŕēqũēśţ àńď ḿēŕĝē ŕēqũēśţ ĥàś ḿēŕĝēď, àƒţēŕ ţĥē àĝēńţ ĩś ĩďĺē àńď qũēũēď ḿēśśàĝēś ƒĩńĩśĥ. Àƥƥĺĩēś ţō ţĥē ŵĥōĺē ţàśķ àńď ōńĺŷ ţō ƒũţũŕē ḿēŕĝēś.",
+  "mrAutomationExplainAutoArchive": "Ēxƥĺàĩń àũţō-àŕćĥĩvē",
+  "mrAutoArchiveUpdateFailed": "Ƒàĩĺēď ţō ũƥďàţē àũţō-àŕćĥĩvē."
 }

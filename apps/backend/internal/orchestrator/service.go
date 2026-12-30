@@ -1247,6 +1247,13 @@ type Service struct {
 	// lifecycle evaluation pass twice for the same (task, repository, iid).
 	mrAutomationInFlight sync.Map
 
+	// taskAutoArchiver archives tasks whose linked PRs all merged. Nil-safe.
+	taskAutoArchiver taskAutoArchiver
+	// prAutoArchiveRuns keeps one auto-archive settle worker per task.
+	prAutoArchiveRuns prAutoArchiveRuns
+	// autoArchivePRsSettleDelay overrides the settle spacing in tests.
+	autoArchivePRsSettleDelay time.Duration
+
 	// Office task-handoffs materializer (phase 6 wiring) — invoked from
 	// PrepareTaskSession to flip workspace groups to materialized once
 	// their owner task has a session with worktree details. Optional;
@@ -3935,6 +3942,7 @@ func (s *Service) startBackgroundRecovery(ctx context.Context) {
 	if lifecycleCtx := s.recoveryLifecycleContext(); lifecycleCtx != nil {
 		s.startLowDiskResumeRecovery(lifecycleCtx)
 		s.startSilentRestoreRecovery(lifecycleCtx)
+		s.recoverPendingPRAutoArchives(lifecycleCtx)
 	}
 }
 

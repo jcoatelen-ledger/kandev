@@ -386,5 +386,10 @@
   "presetCreated": "Criados",
   "presetReviewRequested": "Revisão pedida",
   "replacementTokenRequiredForHost": "Introduza um token de acesso pessoal para o novo servidor GitLab.",
-  "mrActions": "Ações do merge request"
+  "mrActions": "Ações do merge request",
+  "mrAutomationTaskScope": "Tarefa",
+  "mrAutoArchiveWhenAllMrsMerge": "Arquivar automaticamente quando todos os MR forem integrados",
+  "mrAutoArchiveHelp": "Arquiva esta tarefa quando todos os pull requests e merge requests associados forem integrados, depois de o agente ficar inativo e as mensagens em fila terminarem. Aplica-se a toda a tarefa e apenas a integrações futuras.",
+  "mrAutomationExplainAutoArchive": "Explicar o arquivo automático",
+  "mrAutoArchiveUpdateFailed": "Falha ao atualizar o arquivo automático."
 }

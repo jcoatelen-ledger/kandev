@@ -32,6 +32,9 @@ func PublicTaskMetadata(metadata map[string]interface{}) map[string]interface{} 
 	delete(public, MetaKeyStepHandoffCarry)
 	delete(public, MetaKeyInterruptedSessions)
 	delete(public, MetaKeyLegacyInterruptedAt)
+	delete(public, MetaKeyAutoArchiveOnPRsMergedEnabledAt)
+	delete(public, MetaKeyAutoArchiveOnPRsMergedPending)
+	delete(public, MetaKeyAutoArchiveOnPRsMergedLastTriggeredAt)
 	deferred, ok := public[MetaKeyDeferredLaunch].(map[string]interface{})
 	if !ok {
 		return public
@@ -71,6 +74,7 @@ func ListTaskMetadata(metadata map[string]interface{}) map[string]interface{} {
 		MetaKeyPortForwardingEnabled,
 		MetaKeyManagedConversationDetached,
 		MetaKeyForkPRRequiresManualStart,
+		MetaKeyAutoArchiveOnPRsMerged,
 	} {
 		if value, ok := public[key].(bool); ok {
 			result[key] = value

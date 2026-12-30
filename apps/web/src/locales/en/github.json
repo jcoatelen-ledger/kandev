@@ -717,5 +717,10 @@
   "review": "Review",
   "openOnGithub": "Open on GitHub",
   "prActions": "Pull request actions",
-  "showDetails": "Show details"
+  "showDetails": "Show details",
+  "taskAutomationScope": "Task",
+  "autoArchiveWhenAllPrsMerge": "Auto-archive when all PRs merge",
+  "autoArchiveHelp": "Archives this task once every linked pull request and merge request has merged, after the agent is idle and queued messages finish. Applies to the whole task and only to future merges.",
+  "explainAutoArchive": "Explain auto-archive",
+  "failedToUpdateAutoArchive": "Failed to update auto-archive."
 }

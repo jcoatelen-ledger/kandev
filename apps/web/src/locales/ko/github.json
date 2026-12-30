@@ -717,5 +717,10 @@
   "review": "검토",
   "openOnGithub": "GitHub에서 열기",
   "prActions": "풀 리퀘스트 작업",
-  "showDetails": "세부 정보 표시"
+  "showDetails": "세부 정보 표시",
+  "taskAutomationScope": "작업",
+  "autoArchiveWhenAllPrsMerge": "모든 PR이 병합되면 자동 보관",
+  "autoArchiveHelp": "연결된 모든 pull request와 merge request가 병합되면, 에이전트가 유휴 상태가 되고 대기 중인 메시지가 처리된 후 이 작업을 보관합니다. 작업 전체에 적용되며 이후의 병합에만 적용됩니다.",
+  "explainAutoArchive": "자동 보관 설명",
+  "failedToUpdateAutoArchive": "자동 보관을 업데이트하지 못했습니다."
 }

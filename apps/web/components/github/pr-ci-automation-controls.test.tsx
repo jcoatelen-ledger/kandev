@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { TooltipProvider } from "@kandev/ui/tooltip";
 import type { TaskCIAutomationOptions, TaskPR } from "@/lib/types/github";
 
 const hookMocks = vi.hoisted(() => ({
@@ -7,6 +8,11 @@ const hookMocks = vi.hoisted(() => ({
   options: null as TaskCIAutomationOptions | null,
   refresh: vi.fn(),
   retryMerge: vi.fn(),
+  autoArchive: { enabled: false, saving: false, setEnabled: vi.fn() },
+}));
+
+vi.mock("@/hooks/domains/task/use-task-auto-archive-on-prs-merged", () => ({
+  useTaskAutoArchiveOnPRsMerged: () => hookMocks.autoArchive,
 }));
 
 vi.mock("@/hooks/domains/github/use-task-ci-options", () => ({
@@ -74,12 +80,17 @@ beforeEach(() => {
   hookMocks.options = makeOptions("auto_merge");
   hookMocks.refresh.mockReset().mockResolvedValue(null);
   hookMocks.retryMerge.mockReset().mockResolvedValue({ accepted: true });
+  hookMocks.autoArchive = { enabled: false, saving: false, setEnabled: vi.fn() };
 });
 
 afterEach(cleanup);
 
 function renderExpanded() {
-  render(<PRCIAutomationControls pr={pr} />);
+  render(
+    <TooltipProvider>
+      <PRCIAutomationControls pr={pr} />
+    </TooltipProvider>,
+  );
   fireEvent.click(screen.getByTestId("pr-ci-automation-trigger"));
 }
 
@@ -146,5 +157,27 @@ describe("PRCIAutomationControls retry actions", () => {
 
     expect(hookMocks.refresh).toHaveBeenCalledTimes(1);
     expect(hookMocks.retryMerge).not.toHaveBeenCalled();
+  });
+});
+
+describe("PRCIAutomationControls task auto-archive", () => {
+  const label = "Auto-archive when all PRs merge";
+
+  it("toggles the task-wide preference", () => {
+    renderExpanded();
+
+    fireEvent.click(screen.getByRole("switch", { name: label }));
+
+    expect(hookMocks.autoArchive.setEnabled).toHaveBeenCalledWith(true);
+    expect(screen.getByTestId("task-auto-archive-section").textContent).toContain("Task");
+  });
+
+  it("counts the preference in the collapsed summary", () => {
+    hookMocks.options = { ...makeOptions("auto_merge"), pr_states: [] };
+    hookMocks.autoArchive = { enabled: true, saving: false, setEnabled: vi.fn() };
+
+    render(<PRCIAutomationControls pr={pr} />);
+
+    expect(screen.getByTestId("pr-ci-automation-summary").textContent).toContain("1 enabled");
   });
 });

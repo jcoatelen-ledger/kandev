@@ -717,5 +717,10 @@
   "review": "Rever",
   "openOnGithub": "Abrir no GitHub",
   "prActions": "Ações do pull request",
-  "showDetails": "Mostrar detalhes"
+  "showDetails": "Mostrar detalhes",
+  "taskAutomationScope": "Tarefa",
+  "autoArchiveWhenAllPrsMerge": "Arquivar automaticamente quando todos os PR forem integrados",
+  "autoArchiveHelp": "Arquiva esta tarefa quando todos os pull requests e merge requests associados forem integrados, depois de o agente ficar inativo e as mensagens em fila terminarem. Aplica-se a toda a tarefa e apenas a integrações futuras.",
+  "explainAutoArchive": "Explicar o arquivo automático",
+  "failedToUpdateAutoArchive": "Falha ao atualizar o arquivo automático."
 }

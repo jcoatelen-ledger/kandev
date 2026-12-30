@@ -359,6 +359,7 @@ func (h *TaskHandlers) registerHTTP(router *gin.Engine) {
 	// retained (the queued launch is still owned).
 	api.POST("/tasks/:id/deferred-launch/discard", h.httpDiscardDeferredLaunch)
 	api.PATCH("/tasks/:id/port-forwarding", h.httpUpdateTaskPortForwarding)
+	api.PATCH("/tasks/:id/auto-archive-on-prs-merged", h.httpUpdateTaskAutoArchiveOnPRsMerged)
 	api.POST("/tasks/:id/detach", h.httpDetachTask)
 	api.POST("/tasks/:id/workspace-sources", h.httpAttachWorkspaceSources)
 	api.POST("/tasks/:id/workspace-sources/preview", h.httpPreviewWorkspaceSources)

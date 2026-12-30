@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@kandev/ui/popover";
 import { Switch } from "@kandev/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@kandev/ui/tooltip";
 import { useResponsiveBreakpoint } from "@/hooks/use-responsive-breakpoint";
+import type { TaskAutoArchivePreference } from "@/hooks/domains/task/use-task-auto-archive-on-prs-merged";
 import { autoFixRoundForState } from "@/lib/gitlab/mr-automation";
 import type {
   TaskMRAutomationOptionsForMR,
@@ -276,5 +277,48 @@ export function MRAgentPromptRows({
         onCheckedChange={(checked) => patchOption({ prompt_on_closed: checked })}
       />
     </>
+  );
+}
+
+/** Automation switches that apply to the whole task rather than to one MR. */
+export function MRTaskAutomationSection({
+  elementIDSuffix,
+  autoArchive,
+}: {
+  elementIDSuffix: string;
+  autoArchive: TaskAutoArchivePreference;
+}) {
+  const { t } = useTranslation();
+  const id = `task-mr-auto-archive-${elementIDSuffix}`;
+  const helpID = `${id}-description`;
+  const help = t("gitlab:mrAutoArchiveHelp");
+  return (
+    <div
+      data-testid="task-auto-archive-section"
+      className="flex flex-col gap-1 border-t border-border/50 pt-1"
+    >
+      <div className="px-1 text-[11px] text-muted-foreground">
+        {t("gitlab:mrAutomationTaskScope")}
+      </div>
+      <span id={helpID} className="sr-only">
+        {help}
+      </span>
+      <MRAutomationRow
+        id={id}
+        label={t("gitlab:mrAutoArchiveWhenAllMrsMerge")}
+        describedBy={helpID}
+        checked={autoArchive.enabled}
+        disabled={autoArchive.saving}
+        onCheckedChange={autoArchive.setEnabled}
+        help={
+          <MRAutomationHelpButton
+            testId="task-auto-archive-help"
+            ariaLabel={t("gitlab:mrAutomationExplainAutoArchive")}
+          >
+            {help}
+          </MRAutomationHelpButton>
+        }
+      />
+    </div>
   );
 }

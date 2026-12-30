@@ -30,6 +30,11 @@ import {
   CIAutomationOptionRows,
   CIAutomationPolicyRow,
 } from "@/components/github/pr-ci-automation-rows";
+import { TaskAutomationSection } from "@/components/github/pr-ci-task-automation";
+import {
+  useTaskAutoArchiveOnPRsMerged,
+  type TaskAutoArchivePreference,
+} from "@/hooks/domains/task/use-task-auto-archive-on-prs-merged";
 
 function promptDefault(options: TaskCIAutomationOptions | null): string {
   return options?.auto_fix_prompt_override ?? options?.effective_auto_fix_prompt ?? "";
@@ -56,6 +61,48 @@ function automationHasError(
   return Boolean(forkCIApprovalErrorKey(getTaskPRWorkflowAttention(pr), state));
 }
 
+// The auto-fix prompt override stays task-level (applies to every linked PR),
+// so its patch intentionally omits PR identity.
+function usePromptEditor(
+  options: TaskCIAutomationOptions | null,
+  update: (patch: TaskCIAutomationPatch) => unknown,
+  resetPrompt: () => unknown,
+  reportError: (description: string) => void,
+) {
+  const { t } = useTranslation();
+  const [promptOpen, setPromptOpen] = useState(false);
+  const [promptDraft, setPromptDraft] = useState("");
+
+  const onEditPrompt = useCallback(() => {
+    setPromptDraft(promptDefault(options));
+    setPromptOpen(true);
+  }, [options]);
+
+  const onPromptSave = useCallback(() => {
+    const value = promptDraft.trim();
+    if (!value) return;
+    Promise.resolve(update({ auto_fix_prompt_override: value }))
+      .then(() => setPromptOpen(false))
+      .catch(() => reportError(t("github:failedToSaveAutoFixPrompt")));
+  }, [promptDraft, reportError, t, update]);
+
+  const onPromptReset = useCallback(() => {
+    Promise.resolve(resetPrompt())
+      .then(() => setPromptOpen(false))
+      .catch(() => reportError(t("github:failedToResetAutoFixPrompt")));
+  }, [reportError, resetPrompt, t]);
+
+  return {
+    promptOpen,
+    promptDraft,
+    onPromptChange: setPromptDraft,
+    onPromptClose: () => setPromptOpen(false),
+    onPromptSave,
+    onPromptReset,
+    onEditPrompt,
+  };
+}
+
 export function PRCIAutomationControls({ pr }: { pr: TaskPR }) {
   const {
     options,
@@ -70,15 +117,20 @@ export function PRCIAutomationControls({ pr }: { pr: TaskPR }) {
   const { toast } = useToast();
   const { t } = useTranslation();
   const { isFinePointer, isMobile } = useResponsiveBreakpoint();
-  const [promptOpen, setPromptOpen] = useState(false);
-  const [promptDraft, setPromptDraft] = useState("");
   const [open, setOpen] = useState(false);
+  const autoArchive = useTaskAutoArchiveOnPRsMerged(
+    pr.task_id,
+    t("github:failedToUpdateAutoArchive"),
+  );
   const automationState = findCIAutomationStateForPR(options?.pr_states, pr);
   const prOptions = findPRAutomationOptionsForPR(options?.pr_options, pr);
   const queueState = deriveCIAutomationQueueState(pr, prOptions, automationState);
   const forkCIPolicy = options?.fork_ci_approval;
   const hasError = automationHasError(pr, error, automationState);
-  const enabledCount = countEnabledAutomation(prOptions, Boolean(forkCIPolicy?.enabled));
+  const enabledCount = countEnabledAutomation(prOptions, [
+    Boolean(forkCIPolicy?.enabled),
+    autoArchive.enabled,
+  ]);
   const loading = optionsLoading;
   const summaryLoading = optionsLoading || !options;
   const touchTarget = isMobile || !isFinePointer;
@@ -87,11 +139,6 @@ export function PRCIAutomationControls({ pr }: { pr: TaskPR }) {
   useEffect(() => {
     setOpen(false);
   }, [pr.id, pr.task_id, pr.repository_id, pr.pr_number]);
-
-  const openPromptEditor = useCallback(() => {
-    setPromptDraft(promptDefault(options));
-    setPromptOpen(true);
-  }, [options]);
 
   const reportError = useCallback(
     (description: string) => {
@@ -112,21 +159,7 @@ export function PRCIAutomationControls({ pr }: { pr: TaskPR }) {
     [pr, reportError, t, update],
   );
 
-  // The auto-fix prompt override stays task-level (applies to every linked
-  // PR), so this patch intentionally omits PR identity.
-  const savePrompt = useCallback(() => {
-    const value = promptDraft.trim();
-    if (!value) return;
-    Promise.resolve(update({ auto_fix_prompt_override: value }))
-      .then(() => setPromptOpen(false))
-      .catch(() => reportError(t("github:failedToSaveAutoFixPrompt")));
-  }, [promptDraft, reportError, t, update]);
-
-  const useDefaultPrompt = useCallback(() => {
-    Promise.resolve(resetPrompt())
-      .then(() => setPromptOpen(false))
-      .catch(() => reportError(t("github:failedToResetAutoFixPrompt")));
-  }, [reportError, resetPrompt, t]);
+  const prompt = usePromptEditor(options, update, resetPrompt, reportError);
 
   const retryLoad = useCallback(() => {
     Promise.resolve(refresh()).catch(() =>
@@ -148,6 +181,7 @@ export function PRCIAutomationControls({ pr }: { pr: TaskPR }) {
       automationState={automationState}
       queueState={queueState}
       forkCIPolicy={forkCIPolicy}
+      autoArchive={autoArchive}
       open={open}
       setOpen={setOpen}
       summary={automationSummary(t, summaryLoading, hasError, enabledCount)}
@@ -157,13 +191,7 @@ export function PRCIAutomationControls({ pr }: { pr: TaskPR }) {
       loadError={error}
       rowHeight={rowHeight}
       disabled={automationDisabled(loading, saving, options)}
-      promptOpen={promptOpen}
-      promptDraft={promptDraft}
-      onPromptChange={setPromptDraft}
-      onPromptClose={() => setPromptOpen(false)}
-      onPromptSave={savePrompt}
-      onPromptReset={useDefaultPrompt}
-      onEditPrompt={openPromptEditor}
+      {...prompt}
       onPatchOption={patchOption}
       onRefresh={retryLoad}
       onRetryMerge={retryAutoMerge}
@@ -178,6 +206,7 @@ type PRCIAutomationViewProps = {
   automationState?: TaskCIPRAutomationState;
   queueState: ReturnType<typeof deriveCIAutomationQueueState>;
   forkCIPolicy?: ForkCIApprovalOptions;
+  autoArchive: TaskAutoArchivePreference;
   open: boolean;
   setOpen: (open: boolean) => void;
   summary: string;
@@ -263,6 +292,7 @@ function PRCIAutomationView(props: PRCIAutomationViewProps) {
             patchOption={props.onPatchOption}
             automationState={automationState}
           />
+          <TaskAutomationSection pr={pr} autoArchive={props.autoArchive} />
           <PRCIAutomationErrors
             storedError={automationState?.last_error}
             storedErrorKind={automationState?.last_error_kind}
@@ -289,16 +319,15 @@ function PRCIAutomationView(props: PRCIAutomationViewProps) {
   );
 }
 
-function countEnabledAutomation(options: TaskPRAutomationOptions, forkCIEnabled: boolean): number {
-  return (
-    [
-      options.auto_fix_enabled,
-      options.auto_merge_enabled,
-      options.prompt_on_review_requested,
-      options.prompt_on_merged,
-      options.prompt_on_closed,
-    ].filter(Boolean).length + (forkCIEnabled ? 1 : 0)
-  );
+function countEnabledAutomation(options: TaskPRAutomationOptions, taskWide: boolean[]): number {
+  return [
+    options.auto_fix_enabled,
+    options.auto_merge_enabled,
+    options.prompt_on_review_requested,
+    options.prompt_on_merged,
+    options.prompt_on_closed,
+    ...taskWide,
+  ].filter(Boolean).length;
 }
 
 function automationSummary(
